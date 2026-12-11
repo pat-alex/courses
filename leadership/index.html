@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>برنامج القيادة المدرسية الفعالة | الأكاديمية المهنية للمعلمين</title>
+    <!-- Cairo Font for clean Arabic Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Top Navigation Bar (Coursera / PAT Style) -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-right">
+                <button id="menu-toggle-btn" class="mobile-menu-btn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+                <div class="brand-logo">
+                    <div class="brand-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title">الأكاديمية المهنية للمعلمين</span>
+                        <span class="brand-subtitle">شهادة الصلاحية للإدارة المدرسية</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-center desktop-only">
+                <div class="course-progress-badge">
+                    <span class="progress-label">نسبة الإنجاز:</span>
+                    <div class="progress-bar-mini">
+                        <div id="top-progress-fill" class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                    <span id="top-progress-text" class="progress-percent">20%</span>
+                </div>
+            </div>
+
+            <div class="nav-left">
+                <button id="mock-exam-btn" class="btn-primary-sm">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span class="mobile-hide">محاكاة الاختبار (50 سؤالاً)</span>
+                    <span class="desktop-hide">الاختبار</span>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <div class="app-layout">
+        
+        <!-- Sidebar Navigation (Drawer on Mobile) -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header mobile-only">
+                <div class="sidebar-user-card">
+                    <div class="avatar-lg"><i class="fa-solid fa-user-tie"></i></div>
+                    <div>
+                        <h4 class="font-bold text-sm">مرشح لوظيفة مدير/وكيل</h4>
+                        <p class="text-xs text-slate-400">كود المعلم: 1048291</p>
+                    </div>
+                </div>
+                <button id="close-sidebar-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-scroll">
+                <div class="sidebar-section-title">نظرة عامة والشهادة</div>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#overview" class="nav-item active" data-view="overview">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>دليل المساق وخريطة المنهج</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="sidebar-section-title">الوحدات التعليمية (Modules)</div>
+                <ul class="nav-list" id="modules-nav-list">
+                    <!-- Populated dynamically via app.js -->
+                </ul>
+
+                <div class="sidebar-section-title">الحقيبة الميدانية والاختبار</div>
+                <ul class="nav-list">
+                    <li>
+                        <a href="#toolkits" class="nav-item" data-view="toolkits">
+                            <i class="fa-solid fa-folder-open text-amber-500"></i>
+                            <span>السجلات والنماذج الرسمية (تحميل)</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#exam" class="nav-item exam-nav-item" data-view="exam">
+                            <i class="fa-solid fa-award text-emerald-500"></i>
+                            <span>الاختبار النهائي وشهادة الصلاحية</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Backdrop overlay for mobile drawer -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div id="content-viewport" class="content-container">
+                <!-- Dynamically Rendered Views: Overview, Lesson, Quiz, Toolkits, or Exam -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+        <button class="bottom-nav-item active" data-target="overview">
+            <i class="fa-solid fa-book-open"></i>
+            <span>المنهج</span>
+        </button>
+        <button class="bottom-nav-item" data-target="modules">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>الوحدات</span>
+        </button>
+        <button class="bottom-nav-item" data-target="toolkits">
+            <i class="fa-solid fa-download"></i>
+            <span>النماذج</span>
+        </button>
+        <button class="bottom-nav-item" data-target="exam">
+            <i class="fa-solid fa-award"></i>
+            <span>الاختبار</span>
+        </button>
+    </nav>
+
+    <!-- Modal for Certificate Generation -->
+    <div id="certificate-modal" class="modal-backdrop hidden">
+        <div class="modal-box certificate-modal-box">
+            <button id="close-cert-btn" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <div id="printable-certificate" class="certificate-frame">
+                <div class="cert-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Egypt.svg/200px-Flag_of_Egypt.svg.png" alt="علم مصر" class="cert-flag">
+                    <div class="cert-titles">
+                        <h3>جمهورية مصر العربية</h3>
+                        <h4>وزارة التربية والتعليم والتعليم الفني</h4>
+                        <h5>الأكاديمية المهنية للمعلمين (PAT)</h5>
+                    </div>
+                    <div class="cert-seal">
+                        <i class="fa-solid fa-stamp"></i>
+                    </div>
+                </div>
+
+                <div class="cert-body">
+                    <h2 class="cert-main-title">شهادة صلاحية لممارسة وظيفة الإدارة المدرسية</h2>
+                    <p class="cert-intro">تشهد الأكاديمية المهنية للمعلمين بأن السيد / السيدة:</p>
+                    <h3 id="cert-user-name" class="cert-name">أحمد عبد الرحمن السيد</h3>
+                    <p class="cert-text">
+                        قد اجتاز(ت) بنجاح متطلبات البرنامج التدريبي الرقمي المقنن والاختبار المحوسب النهائي بمعامل الأكاديمية وحصل على درجة 
+                        <strong id="cert-score-text" class="text-blue-700">88%</strong>
+                        وطبقاً لأحكام القانون رقم 155 لسنة 2007 وتعديلاته وقانون الخدمة المدنية 81 لسنة 2016، يُمنح هذه الشهادة كمسوغ رسمي للترقي وشغل وظيفة:
+                    </p>
+                    <div class="cert-position">مدير / وكيل إدارة مدرسية معتمد</div>
+                </div>
+
+                <div class="cert-footer">
+                    <div class="cert-qr">
+                        <i class="fa-solid fa-qrcode text-5xl"></i>
+                        <span>كود التحقق الرقمي المعتمد</span>
+                    </div>
+                    <div class="cert-sign">
+                        <p>مدير فرع الأكاديمية</p>
+                        <div class="signature-line">معتمد إلكترونياً</div>
+                    </div>
+                    <div class="cert-sign">
+                        <p>رئيس الأكاديمية المهنية للمعلمين</p>
+                        <div class="signature-line">أ.د. وزير التربية والتعليم</div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button onclick="window.print()" class="btn-print"><i class="fa-solid fa-print"></i> طباعة الشهادة الرسمية</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
